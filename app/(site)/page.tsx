@@ -22,9 +22,19 @@ export default async function HomePage() {
               <Link href="/#usluge" className="btn-outline">Pogledaj usluge</Link>
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-sm">
-            <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-gold-300/60 to-blush-200 blur-xl" />
-            <Image src="/brand-cover.jpg" alt="Sveznalica – predispitne obaveze, prezentacije i još mnogo toga" width={1104} height={1456} priority className="relative rounded-[1.5rem] border border-gold-300 shadow-2xl" />
+          <div className="relative mx-auto w-full max-w-md">
+            <Image
+              src="/brand-cover.jpg"
+              alt="Sveznalica – predispitne obaveze, prezentacije i još mnogo toga"
+              width={1104}
+              height={1456}
+              priority
+              className="relative w-full"
+              style={{
+                WebkitMaskImage: "radial-gradient(ellipse 68% 66% at 50% 50%, #000 40%, transparent 100%)",
+                maskImage: "radial-gradient(ellipse 68% 66% at 50% 50%, #000 40%, transparent 100%)",
+              }}
+            />
           </div>
         </div>
       </section>
