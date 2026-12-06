@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blush-50: #fff8f8;
+  --color-blush-100: #fcecee;
+  --color-blush-200: #f7d6dc;
+  --color-blush-300: #efbcc6;
+  --color-rose-700: #7d2d44;
+  --color-rose-800: #651f35;
+  --color-rose-900: #4a1727;
+  --color-gold-300: #e6cf9f;
+  --color-gold-400: #d3b06a;
+  --color-gold-500: #b88a44;
+  --color-gold-600: #9a6f2e;
+  --color-champagne: #f7ead4;
+  --color-ink: #3a2a30;
+
+  --font-display: var(--font-cormorant), "Georgia", serif;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-blush-50);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--color-rose-800);
+  letter-spacing: -0.01em;
+}
+
+.gold-text {
+  background: linear-gradient(120deg, #9a6f2e, #e6cf9f 45%, #b88a44 70%, #9a6f2e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-400), transparent);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: white;
+  background: linear-gradient(135deg, var(--color-rose-700), var(--color-rose-800));
+  box-shadow: 0 6px 20px -8px rgba(101, 31, 53, 0.55), inset 0 0 0 1px rgba(230, 207, 159, 0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px -8px rgba(101, 31, 53, 0.6), inset 0 0 0 1px var(--color-gold-400);
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--color-rose-800);
+  border: 1px solid var(--color-gold-400);
+  background: rgba(255, 255, 255, 0.6);
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-outline:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--color-blush-200);
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 30px -18px rgba(125, 45, 68, 0.35);
+}
+
+.field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-blush-300);
+  background: white;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field:focus {
+  border-color: var(--color-gold-500);
+  box-shadow: 0 0 0 3px rgba(211, 176, 106, 0.25);
+}
+
+.prose-legal h2 { font-size: 1.6rem; margin: 2rem 0 0.5rem; }
+.prose-legal p, .prose-legal li { line-height: 1.75; margin-bottom: 0.75rem; }
+.prose-legal ul { list-style: disc; padding-left: 1.25rem; }

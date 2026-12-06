@@ -1,0 +1,125 @@
+import Image from "next/image";
+import Link from "next/link";
+import { PromoCards } from "@/components/PromoCards";
+import { getCategories, getPromotions, getSiteContent } from "@/lib/content";
+
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const [site, categories, promos] = await Promise.all([getSiteContent(), getCategories(), getPromotions()]);
+
+  return (
+    <main>
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-blush-100 via-blush-50 to-champagne/50">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-2 md:py-24">
+          <div>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">Predispitne obaveze, prezentacije i još mnogo toga</p>
+            <h1 className="text-5xl font-semibold leading-[1.05] md:text-7xl">{site.heroTitle}</h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/75">{site.heroSubtitle}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/kontakt#upit" className="btn-gold">Pošaljite upit</Link>
+              <Link href="/#usluge" className="btn-outline">Pogledaj usluge</Link>
+            </div>
+          </div>
+          <div className="relative mx-auto w-full max-w-sm">
+            <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-gold-300/60 to-blush-200 blur-xl" />
+            <Image src="/brand-cover.jpg" alt="Sveznalica – predispitne obaveze, prezentacije i još mnogo toga" width={1104} height={1456} priority className="relative rounded-[1.5rem] border border-gold-300 shadow-2xl" />
+          </div>
+        </div>
+      </section>
+
+      {/* PROMOCIJE */}
+      {promos.length > 0 && (
+        <section className="mx-auto max-w-6xl px-5 pt-16">
+          <h2 className="mb-6 text-center text-4xl">Aktuelne ponude</h2>
+          <PromoCards promos={promos} />
+        </section>
+      )}
+
+      {/* USLUGE */}
+      <section id="usluge" className="mx-auto max-w-5xl scroll-mt-20 px-5 py-20">
+        <div className="mb-10 text-center">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">Šta nudimo</p>
+          <h2 className="text-4xl md:text-5xl">Naše usluge</h2>
+          <div className="gold-line mx-auto mt-5 w-40" />
+        </div>
+        <nav aria-label="Kategorije" className="mb-8 flex flex-wrap justify-center gap-2">
+          {categories.map((c) => (
+            <a key={c.id} href={`#${c.slug}`} className="rounded-full border border-gold-300 bg-white px-4 py-1.5 text-sm text-rose-800 hover:bg-champagne">{c.title}</a>
+          ))}
+        </nav>
+        <div className="space-y-8">
+          {categories.length === 0 && <p className="text-center text-ink/60">Usluge će uskoro biti objavljene.</p>}
+          {categories.map((c, i) => (
+            <section key={c.id} id={c.slug} className="card scroll-mt-28 p-6 md:p-8">
+              <div className="flex items-start gap-5">
+                <span className="gold-text font-display text-6xl font-semibold leading-none">{String.fromCharCode(65 + i)}</span>
+                <div>
+                  <h3 className="text-3xl font-semibold md:text-4xl">{c.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/70">{c.description}</p>
+                </div>
+              </div>
+              <ul className="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                {c.services.map((s) => (
+                  <li key={s.name} className="flex gap-3 text-sm leading-relaxed">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" />
+                    <span>{s.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
+
+      {/* ZASTO MI */}
+      <section className="bg-blush-100/70 py-16">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-3">
+          {[
+            ["Potpuno online", "Dogovor, prijem materijala i isporuka – sve elektronskim putem, bez odlaska bilo gde."],
+            ["Po vašim zahtevima", "Radimo prema uputstvima profesora i smernicama vašeg fakulteta."],
+            ["Jasan dogovor", "Pre početka rada dobijate ponudu sa jasnom cenom i rokom."],
+          ].map(([t, d]) => (
+            <div key={t} className="text-center">
+              <div className="mx-auto mb-3 h-px w-12 bg-gold-400" />
+              <h3 className="text-2xl">{t}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink/70">{d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* INSTAGRAM */}
+      <section className="mx-auto max-w-6xl px-5 py-20">
+        <div className="mb-10 text-center">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">Instagram</p>
+          <h2 className="text-4xl">Pratite nas @{site.instagram}</h2>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-3">
+          {site.gallery.slice(0, 6).map((g, i) => {
+            const href = g.link || `https://www.instagram.com/${site.instagram}/`;
+            return (
+              <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="group relative block overflow-hidden rounded-2xl border border-blush-200">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={g.src} alt={g.alt} loading="lazy" className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-105" />
+              </a>
+            );
+          })}
+        </div>
+        <div className="mt-8 text-center">
+          <a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener noreferrer" className="btn-outline">Zaprati na Instagramu</a>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="mx-auto max-w-4xl px-5 pb-8">
+        <div className="rounded-[2rem] bg-gradient-to-br from-rose-800 to-rose-900 p-10 text-center text-white md:p-14">
+          <h2 className="!text-white text-4xl md:text-5xl">Trebate pomoć oko nekog rada?</h2>
+          <p className="mx-auto mt-4 max-w-xl text-white/80">Tu smo za vas! Pošaljite upit i javićemo vam se sa ponudom.</p>
+          <Link href="/kontakt#upit" className="mt-8 inline-flex rounded-full bg-gradient-to-r from-gold-300 to-gold-400 px-8 py-3 font-medium text-rose-900 transition hover:scale-105">Pišite nam</Link>
+        </div>
+      </section>
+    </main>
+  );
+}
