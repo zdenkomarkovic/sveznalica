@@ -6,4 +6,6 @@ export const structure: StructureResolver = (S) =>
     .items([
       S.documentTypeListItem("serviceCategory").title("Usluge i cene"),
       S.documentTypeListItem("promotion").title("Akcije i promocije"),
+      S.documentTypeListItem("testimonial").title("Utisci klijenata"),
+      S.documentTypeListItem("faq").title("Česta pitanja (FAQ)"),
     ]);

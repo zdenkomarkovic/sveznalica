@@ -20,7 +20,7 @@ npm run dev      # http://localhost:3000   | Studio: http://localhost:3000/studi
 
 ## Šta se uređuje u Studiju
 
-- **Usluge i cene** – kategorije, dodavanje usluga, cene (prazno = „Individualna ponuda“).
+- **Usluge i cene** – kategorije, dodavanje usluga, cene (prazno = „Na upit“).
 - **Akcije i promocije** – ponude sa rokom važenja i opcijom trake na vrhu sajta.
 
 Usluge, cene i akcije postoje samo u Sanity-ju (nema ih u kodu). Izmene se vide na sajtu u roku od ~60 sekundi.

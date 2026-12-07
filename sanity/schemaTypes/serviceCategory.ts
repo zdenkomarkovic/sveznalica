@@ -14,11 +14,17 @@ export const serviceCategory = defineType({
       validation: (r) => r.required(),
     }),
     defineField({ name: "order", title: "Redosled prikaza", type: "number", initialValue: 100 }),
+    defineField({
+      name: "mark",
+      title: "Oznaka (veliko slovo uz naslov, npr. „C“ ili „CV“)",
+      type: "string",
+      validation: (r) => r.max(3),
+    }),
     defineField({ name: "description", title: "Kratak opis", type: "text", rows: 3 }),
     defineField({
       name: "services",
       title: "Usluge i cene",
-      description: "Dodajte novu uslugu ili promenite cenu. Ako cena nije uneta, prikazuje se „Individualna ponuda“.",
+      description: "Dodajte novu uslugu ili promenite cenu. Ako cena nije uneta, prikazuje se „Na upit“.",
       type: "array",
       of: [
         defineArrayMember({

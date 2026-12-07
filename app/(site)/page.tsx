@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PromoCards } from "@/components/PromoCards";
-import { getCategories, getPromotions, getSiteContent } from "@/lib/content";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { getCategories, getPromotions, getSiteContent, getTestimonials, getFaqs } from "@/lib/content";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [site, categories, promos] = await Promise.all([getSiteContent(), getCategories(), getPromotions()]);
+  const [site, categories, promos, testimonials, faqs] = await Promise.all([getSiteContent(), getCategories(), getPromotions(), getTestimonials(), getFaqs()]);
 
   return (
     <main>
@@ -64,7 +65,7 @@ export default async function HomePage() {
           {categories.map((c, i) => (
             <section key={c.id} id={c.slug} className="card scroll-mt-28 p-6 md:p-8">
               <div className="flex items-start gap-5">
-                <span className="gold-text font-display text-6xl font-semibold leading-none">{String.fromCharCode(65 + i)}</span>
+                <span className="gold-text font-display text-6xl font-semibold leading-none">{c.mark ?? String.fromCharCode(65 + i)}</span>
                 <div>
                   <h3 className="text-3xl font-semibold md:text-4xl">{c.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink/70">{c.description}</p>
@@ -100,32 +101,68 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* INSTAGRAM */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <div className="mb-10 text-center">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">Instagram</p>
-          <h2 className="text-4xl">Pratite nas @{site.instagram}</h2>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-3">
-          {site.gallery.slice(0, 6).map((g, i) => {
-            const href = g.link || `https://www.instagram.com/${site.instagram}/`;
-            return (
-              <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="group relative block overflow-hidden rounded-2xl border border-blush-200">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={g.src} alt={g.alt} loading="lazy" className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-105" />
-              </a>
-            );
-          })}
-        </div>
-        <div className="mt-8 text-center">
-          <a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener noreferrer" className="btn-outline">Zaprati na Instagramu</a>
-        </div>
-      </section>
+      {/* UTISCI */}
+      {testimonials.length > 0 && (
+        <section id="utisci" className="mx-auto max-w-6xl px-5 pt-4 pb-16">
+          <div className="mb-10 text-center">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">Utisci</p>
+            <h2 className="text-4xl md:text-5xl">Šta kažu naši klijenti</h2>
+            <div className="gold-line mx-auto mt-5 w-40" />
+          </div>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {testimonials.map((x) => (
+              <figure key={x.id} className="card flex flex-col p-6">
+                <div className="text-gold-500" aria-label={`Ocena ${x.rating} od 5`}>
+                  {"★".repeat(x.rating)}<span className="text-blush-300">{"★".repeat(5 - x.rating)}</span>
+                </div>
+                <blockquote className="mt-3 flex-1 font-display text-xl italic leading-relaxed text-ink/85">„{x.text}“</blockquote>
+                <figcaption className="mt-4 text-sm">
+                  <span className="font-semibold text-rose-800">{x.name}</span>
+                  {x.role && <span className="block text-xs text-ink/60">{x.role}</span>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* FAQ */}
+      {faqs.length > 0 && (
+        <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-5 pb-20">
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: { "@type": "Answer", text: f.answer },
+              })),
+            }}
+          />
+          <div className="mb-10 text-center">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">FAQ</p>
+            <h2 className="text-4xl md:text-5xl">Česta pitanja</h2>
+            <div className="gold-line mx-auto mt-5 w-40" />
+          </div>
+          <div className="space-y-3">
+            {faqs.map((f) => (
+              <details key={f.id} className="card group px-6 py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-semibold text-rose-800 [&::-webkit-details-marker]:hidden">
+                  {f.question}
+                  <span className="text-2xl text-gold-500 transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink/75">{f.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="mx-auto max-w-4xl px-5 pb-8">
         <div className="rounded-[2rem] bg-gradient-to-br from-rose-800 to-rose-900 p-10 text-center text-white md:p-14">
-          <h2 className="!text-white text-4xl md:text-5xl">Trebate pomoć oko nekog rada?</h2>
+          <h2 className="!text-white text-4xl md:text-5xl">Potrebna Vam je pomoć oko nekog rada?</h2>
           <p className="mx-auto mt-4 max-w-xl text-white/80">Tu smo za vas! Pošaljite upit i javićemo vam se sa ponudom.</p>
           <Link href="/kontakt#upit" className="mt-8 inline-flex rounded-full bg-gradient-to-r from-gold-300 to-gold-400 px-8 py-3 font-medium text-rose-900 transition hover:scale-105">Pišite nam</Link>
         </div>

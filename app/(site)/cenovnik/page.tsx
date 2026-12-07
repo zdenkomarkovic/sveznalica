@@ -35,7 +35,7 @@ export default async function PricingPage() {
                     {s.note && <span className="block text-xs text-ink/55">{s.note}</span>}
                   </span>
                   <span className={`shrink-0 font-semibold ${s.price ? "text-rose-800" : "text-gold-600 font-medium"}`}>
-                    {s.price || "Individualna ponuda"}
+                    {s.price || "Na upit"}
                   </span>
                 </li>
               ))}

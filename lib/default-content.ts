@@ -13,6 +13,7 @@ export interface ServiceCategory {
   id: string;
   title: string;
   slug: string;
+  mark?: string;
   description: string;
   services: ServiceItem[];
 }
@@ -24,6 +25,18 @@ export interface Promotion {
   validUntil?: string;
   image?: string;
   showInBanner?: boolean;
+}
+export interface Testimonial {
+  id: string;
+  text: string;
+  name: string;
+  role?: string;
+  rating: number;
+}
+export interface Faq {
+  id: string;
+  question: string;
+  answer: string;
 }
 export interface GalleryItem {
   src: string;
@@ -43,13 +56,13 @@ export interface SiteContent {
 }
 
 export const defaultContent: SiteContent = {
-  heroTitle: "Vaša podrška na svakom koraku studiranja",
+  heroTitle: "Sveznalica – vaša podrška na svakom koraku studiranja",
   heroSubtitle:
     "Sveznalica pruža akademsku i obrazovnu podršku studentima i učenicima – od seminarskih radova i metodičkih priprema do prezentacija i CV-ja. Sve online, jednostavno i pouzdano.",
   aboutParagraphs: [
-    "Sveznalica je brend koji pruža različite usluge iz oblasti obrazovanja, akademskog rada i studentskih obaveza. Cilj nam je da korisnicima omogućimo jednostavniju organizaciju i realizaciju njihovih fakultetskih i drugih obrazovnih zadataka.",
-    "Iza brenda stoji diplomirana vaspitačica sa iskustvom u radu sa decom i u akademskom okruženju, pa dobro razumemo šta zahtevaju profesori i sa kojim se izazovima susreću studenti.",
-    "Poslovanje se odvija isključivo online. Komunikacija, dogovaranje usluga, prijem materijala i dostavljanje gotovih dokumenata obavljaju se elektronskim putem – bez čekanja i bez odlaska bilo gde.",
+    "Sveznalica je brend i tim posvećen jednom cilju: da studiranje bude lakše, organizovanije i manje stresno. Pružamo akademsku, obrazovnu i stručnu podršku studentima i učenicima, od pisanih radova i metodičkih priprema do prezentacija, anketa i dokumentacije za prijavu na posao.",
+    "Svaki zahtev posmatramo zasebno. Pažljivo proučavamo uputstva profesora, uzrast i smer, rok i vaše želje, kako bi rezultat bio prilagođen upravo vama, a ne šablon koji važi za sve.",
+    "Poslujemo isključivo online. Komunikacija, dogovor, prijem materijala i isporuka gotovih dokumenata odvijaju se elektronskim putem, brzo i bez komplikacija, gde god da se nalazite.",
   ],
   processSteps: [
     { title: "Pošaljite upit", text: "Popunite kontakt formular ili nam pišite na e-mail ili Instagram. Opišite šta vam treba i do kada." },

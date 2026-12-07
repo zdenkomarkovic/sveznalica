@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { sanityFetch, urlFor } from "@/sanity/client";
-import { defaultContent, type Promotion, type ServiceCategory, type SiteContent } from "./default-content";
+import { defaultContent, type Promotion, type ServiceCategory, type Testimonial, type Faq, type SiteContent } from "./default-content";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -14,6 +14,7 @@ export const getCategories = cache(async (): Promise<ServiceCategory[]> => {
     id: c._id,
     title: c.title,
     slug: c.slug?.current ?? c._id,
+    mark: c.mark || undefined,
     description: c.description ?? "",
     services: (c.services ?? []).map((x: any) => ({ name: x.name, price: x.price, note: x.note })),
   }));
@@ -34,4 +35,16 @@ export const getPromotions = cache(async (): Promise<Promotion[]> => {
       image: p.image?.asset ? urlFor(p.image).width(600).auto("format").url() : undefined,
       showInBanner: !!p.showInBanner,
     }));
+});
+
+// Utisci klijenata – isključivo iz Sanity-ja
+export const getTestimonials = cache(async (): Promise<Testimonial[]> => {
+  const d = await sanityFetch<any[]>(`*[_type == "testimonial" && active != false] | order(order asc, _createdAt desc)`);
+  return (d ?? []).map((x) => ({ id: x._id, text: x.text, name: x.name, role: x.role, rating: x.rating ?? 5 }));
+});
+
+// Česta pitanja – isključivo iz Sanity-ja
+export const getFaqs = cache(async (): Promise<Faq[]> => {
+  const d = await sanityFetch<any[]>(`*[_type == "faq" && active != false] | order(order asc, _createdAt asc)`);
+  return (d ?? []).map((x) => ({ id: x._id, question: x.question, answer: x.answer }));
 });
