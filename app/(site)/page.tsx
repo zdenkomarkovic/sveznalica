@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { TypeWriter } from "@/components/TypeWriter";
 import { PromoCards } from "@/components/PromoCards";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getCategories, getPromotions, getSiteContent, getTestimonials, getFaqs } from "@/lib/content";
@@ -14,16 +15,16 @@ export default async function HomePage() {
       {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-to-br from-blush-100 via-blush-50 to-champagne/50">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-2 md:py-24">
-          <div>
+          <div className="anim-in">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">Predispitne obaveze, prezentacije i još mnogo toga</p>
-            <h1 className="text-5xl font-semibold leading-[1.05] md:text-7xl">{site.heroTitle}</h1>
+            <h1 className="text-5xl font-semibold leading-[1.05] md:text-7xl"><TypeWriter text={site.heroTitle} /></h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/75">{site.heroSubtitle}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/kontakt#upit" className="btn-gold">Pošaljite upit</Link>
               <Link href="/#usluge" className="btn-outline">Pogledaj usluge</Link>
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-md">
+          <div className="anim-in d2 relative mx-auto w-full max-w-md"><div className="anim-float">
             <Image
               src="/brand-cover.jpg"
               alt="Sveznalica – predispitne obaveze, prezentacije i još mnogo toga"
@@ -36,7 +37,7 @@ export default async function HomePage() {
                 maskImage: "radial-gradient(ellipse 68% 66% at 50% 50%, #000 40%, transparent 100%)",
               }}
             />
-          </div>
+          </div></div>
         </div>
       </section>
 
@@ -50,7 +51,7 @@ export default async function HomePage() {
 
       {/* USLUGE */}
       <section id="usluge" className="mx-auto max-w-5xl scroll-mt-20 px-5 py-20">
-        <div className="mb-10 text-center">
+        <div data-reveal className="mb-10 text-center">
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">Šta nudimo</p>
           <h2 className="text-4xl md:text-5xl">Naše usluge</h2>
           <div className="gold-line mx-auto mt-5 w-40" />
@@ -59,7 +60,7 @@ export default async function HomePage() {
         <div className="space-y-3 md:hidden">
           {categories.length === 0 && <p className="text-center text-ink/60">Usluge će uskoro biti objavljene.</p>}
           {categories.map((c, i) => (
-            <details key={c.id} className="group card overflow-hidden">
+            <details key={c.id} data-reveal className="group card overflow-hidden">
               <summary className="flex cursor-pointer list-none items-center gap-4 p-4 [&::-webkit-details-marker]:hidden">
                 <span className="gold-text font-display text-4xl font-semibold leading-none">{c.mark ?? String.fromCharCode(65 + i)}</span>
                 <span className="flex-1 font-display text-xl font-semibold leading-tight">{c.title}</span>
@@ -89,7 +90,7 @@ export default async function HomePage() {
         <div className="hidden space-y-8 md:block">
           {categories.length === 0 && <p className="text-center text-ink/60">Usluge će uskoro biti objavljene.</p>}
           {categories.map((c, i) => (
-            <section key={c.id} id={c.slug} className="card scroll-mt-28 p-6 md:p-8">
+            <section key={c.id} id={c.slug} data-reveal className="card scroll-mt-28 p-6 md:p-8">
               <div className="flex items-start gap-5">
                 <span className="gold-text font-display text-6xl font-semibold leading-none">{c.mark ?? String.fromCharCode(65 + i)}</span>
                 <div>
@@ -117,8 +118,8 @@ export default async function HomePage() {
             ["Potpuno online", "Dogovor, prijem materijala i isporuka – sve elektronskim putem, bez odlaska bilo gde."],
             ["Po vašim zahtevima", "Radimo prema uputstvima profesora i smernicama vašeg fakulteta."],
             ["Jasan dogovor", "Pre početka rada dobijate ponudu sa jasnom cenom i rokom."],
-          ].map(([t, d]) => (
-            <div key={t} className="text-center">
+          ].map(([t, d], i) => (
+            <div key={t} data-reveal style={{ "--reveal-delay": `${i * 120}ms` } as React.CSSProperties} className="text-center">
               <div className="mx-auto mb-3 h-px w-12 bg-gold-400" />
               <h3 className="text-2xl">{t}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink/70">{d}</p>
@@ -130,7 +131,7 @@ export default async function HomePage() {
       {/* UTISCI */}
       {testimonials.length > 0 && (
         <section id="utisci" className="mx-auto max-w-6xl px-5 pt-4 pb-16">
-          <div className="mb-10 text-center">
+          <div data-reveal className="mb-10 text-center">
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">Utisci</p>
             <h2 className="text-4xl md:text-5xl">Šta kažu naši klijenti</h2>
             <div className="gold-line mx-auto mt-5 w-40" />
@@ -166,7 +167,7 @@ export default async function HomePage() {
               })),
             }}
           />
-          <div className="mb-10 text-center">
+          <div data-reveal className="mb-10 text-center">
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">FAQ</p>
             <h2 className="text-4xl md:text-5xl">Česta pitanja</h2>
             <div className="gold-line mx-auto mt-5 w-40" />

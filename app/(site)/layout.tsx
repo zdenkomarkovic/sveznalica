@@ -4,6 +4,7 @@ import "../globals.css";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { PromoBanner } from "@/components/PromoBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FACEBOOK_URL } from "@/lib/default-content";
@@ -66,6 +67,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
         <PromoBanner />
         <Header />
+        <ScrollReveal />
         <div className="flex-1">{children}</div>
         <Footer />
       </body>
