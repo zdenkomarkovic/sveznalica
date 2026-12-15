@@ -55,12 +55,38 @@ export default async function HomePage() {
           <h2 className="text-4xl md:text-5xl">Naše usluge</h2>
           <div className="gold-line mx-auto mt-5 w-40" />
         </div>
-        <nav aria-label="Kategorije" className="mb-8 flex flex-wrap justify-center gap-2">
+        {/* Mobilni prikaz: kompaktna harmonika */}
+        <div className="space-y-3 md:hidden">
+          {categories.length === 0 && <p className="text-center text-ink/60">Usluge će uskoro biti objavljene.</p>}
+          {categories.map((c, i) => (
+            <details key={c.id} className="group card overflow-hidden">
+              <summary className="flex cursor-pointer list-none items-center gap-4 p-4 [&::-webkit-details-marker]:hidden">
+                <span className="gold-text font-display text-4xl font-semibold leading-none">{c.mark ?? String.fromCharCode(65 + i)}</span>
+                <span className="flex-1 font-display text-xl font-semibold leading-tight">{c.title}</span>
+                <svg className="h-5 w-5 shrink-0 text-gold-600 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 8l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </summary>
+              <div className="border-t border-gold-300/40 px-4 pb-4 pt-3">
+                {c.description && <p className="mb-3 text-sm leading-relaxed text-ink/70">{c.description}</p>}
+                <ul className="space-y-2">
+                  {c.services.map((s) => (
+                    <li key={s.name} className="flex gap-3 text-sm leading-relaxed">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" />
+                      <span>{s.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          ))}
+        </div>
+
+        {/* Desktop prikaz */}
+        <nav aria-label="Kategorije" className="mb-8 hidden flex-wrap justify-center gap-2 md:flex">
           {categories.map((c) => (
             <a key={c.id} href={`#${c.slug}`} className="rounded-full border border-gold-300 bg-white px-4 py-1.5 text-sm text-rose-800 hover:bg-champagne">{c.title}</a>
           ))}
         </nav>
-        <div className="space-y-8">
+        <div className="hidden space-y-8 md:block">
           {categories.length === 0 && <p className="text-center text-ink/60">Usluge će uskoro biti objavljene.</p>}
           {categories.map((c, i) => (
             <section key={c.id} id={c.slug} className="card scroll-mt-28 p-6 md:p-8">

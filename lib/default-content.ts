@@ -60,17 +60,19 @@ export const defaultContent: SiteContent = {
   heroSubtitle:
     "Sveznalica pruža akademsku i obrazovnu podršku studentima i učenicima – od seminarskih radova i metodičkih priprema do prezentacija i CV-ja. Sve online, jednostavno i pouzdano.",
   aboutParagraphs: [
-    "Sveznalica je brend i tim posvećen jednom cilju: da studiranje bude lakše, organizovanije i manje stresno. Pružamo akademsku, obrazovnu i stručnu podršku studentima i učenicima, od pisanih radova i metodičkih priprema do prezentacija, anketa i dokumentacije za prijavu na posao.",
-    "Svaki zahtev posmatramo zasebno. Pažljivo proučavamo uputstva profesora, uzrast i smer, rok i vaše želje, kako bi rezultat bio prilagođen upravo vama, a ne šablon koji važi za sve.",
-    "Poslujemo isključivo online. Komunikacija, dogovor, prijem materijala i isporuka gotovih dokumenata odvijaju se elektronskim putem, brzo i bez komplikacija, gde god da se nalazite.",
+    "Sveznalica je tim posvećen pružanju obrazovne, akademske i stručne podrške učenicima i studentima. Naš cilj je da Vam olakšamo obrazovne obaveze kroz kvalitetnu uslugu, individualan pristup i rešenja prilagođena Vašim potrebama.",
+    "U našoj ponudi nalaze se izrada seminarskih, diplomskih i master radova, metodičkih priprema za vaspitače, PowerPoint prezentacija, anketa, istraživačkih zadataka, kao i izrada CV-jeva i motivacionih pisama.",
+    "Svesni smo da svaki zadatak ima svoje specifičnosti. Zbog toga pažljivo pristupamo svakom zahtevu, uvažavajući dostavljena uputstva, kriterijume, rokove i individualne želje klijenata. Posebnu pažnju posvećujemo kvalitetu sadržaja, jasnoći, strukturi i urednosti svakog dokumenta.",
   ],
+
   processSteps: [
-    { title: "Pošaljite upit", text: "Popunite kontakt formular ili nam pišite na e-mail ili Instagram. Opišite šta vam treba i do kada." },
-    { title: "Dobijate ponudu", text: "Pregledamo zahtev, po potrebi postavimo dodatna pitanja i šaljemo vam jasnu ponudu sa cenom i rokom." },
-    { title: "Dogovor i materijali", text: "Nakon potvrde dogovora šaljete zahteve profesora, literaturu i sve što je potrebno za rad." },
-    { title: "Izrada", text: "Rad izrađujemo pažljivo i u skladu sa vašim uputstvima, uz mogućnost dopuna tokom izrade." },
-    { title: "Isporuka", text: "Gotov dokument dobijate elektronskim putem u dogovorenom roku, uz mogućnost korekcija." },
+    { title: "Prvi kontakt", text: "Obratite nam se putem kontakt formulara, e-maila ili Instagram profila. Ukratko opišite uslugu koja Vam je potrebna, svoje zahteve i željeni rok." },
+    { title: "Analiza zahteva i ponuda", text: "Razmatramo Vaš upit, upoznajemo se sa detaljima i, ukoliko je potrebno, tražimo dodatne informacije. Nakon toga dobijate informacije o ceni, roku i uslovima saradnje." },
+    { title: "Dogovor i dostavljanje materijala", text: "Nakon usaglašavanja svih detalja, dostavljate nam potrebna uputstva, smernice, literaturu i prateću dokumentaciju." },
+    { title: "Realizacija usluge", text: "Pristupamo realizaciji dogovorene usluge, vodeći računa o dostavljenim smernicama, kvalitetu sadržaja i svim prethodno definisanim zahtevima." },
+    { title: "Završetak i isporuka", text: "Završni dokument dostavljamo elektronskim putem, u dogovorenom roku i formatu. U skladu sa dogovorom, moguće su dodatne korekcije i usklađivanja." },
   ],
+
   email: CONTACT_EMAIL,
   instagram: INSTAGRAM_HANDLE,
   responseTime: "Na upite odgovaramo u najkraćem mogućem roku.",

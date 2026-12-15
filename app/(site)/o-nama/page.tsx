@@ -16,7 +16,7 @@ export default async function AboutPage() {
   const site = await getSiteContent();
   return (
     <main>
-      <PageHero eyebrow="O nama" title="Ko smo mi" text="Tim koji vam je podrška u svakoj studentskoj obavezi: profesionalno, pouzdano i prilagođeno vama." />
+      <PageHero eyebrow="O nama" title="Upoznajte Sveznalicu" text="Znanje, posvećenost i podrška na jednom mestu." />
       <section className="mx-auto grid max-w-5xl items-center gap-10 px-5 py-16 md:grid-cols-[1fr_320px]">
         <div className="space-y-5 text-base leading-relaxed text-ink/80">
           {site.aboutParagraphs.map((p, i) => <p key={i}>{p}</p>)}
@@ -26,16 +26,15 @@ export default async function AboutPage() {
       <section className="bg-blush-100/70 py-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="mb-10 text-center">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">Naš način rada</p>
-            <h2 className="text-4xl md:text-5xl">Na čemu gradimo saradnju</h2>
+            <h2 className="text-4xl md:text-5xl">Naše vrednosti</h2>
             <div className="gold-line mx-auto mt-5 w-40" />
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ["Individualni pristup", "Svaki zadatak razmatramo posebno i prilagođavamo ga vašim zahtevima, smeru i roku."],
-              ["Posvećenost", "Radu prilazimo savesno i ostajemo na raspolaganju za dopune i korekcije do konačne isporuke."],
-              ["Kvalitet", "Pažnja na sadržaj, jezik, strukturu i formatiranje, kako bi svaki dokument ostavio dobar utisak."],
-              ["Poverenje i jasnoća", "Unapred dogovaramo cenu i rok, a vaše podatke i materijale čuvamo u skladu sa politikom privatnosti."],
+              ["Individualan pristup", "Svaki zahtev obrađujemo u skladu sa konkretnim potrebama."],
+              ["Pouzdanost", "Poštujemo dogovorene rokove i preuzete obaveze."],
+              ["Posvećenost kvalitetu", "Vodimo računa o sadržaju, formi i detaljima."],
+              ["Dostupnost", "Komunikaciju i saradnju prilagođavamo Vašem vremenu."],
             ].map(([t, d]) => (
               <div key={t} className="card p-6 text-center">
                 <div className="mx-auto mb-3 h-px w-10 bg-gold-400" />
@@ -44,11 +43,13 @@ export default async function AboutPage() {
               </div>
             ))}
           </div>
-          <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-ink/70">
-            Naš cilj je da vam uštedimo vreme i nervozu, a da vi zadržite kontrolu nad onim što vam je važno. Pogledajte{" "}
-            <Link href="/kako-funkcionise-saradnja" className="text-rose-800 underline decoration-gold-400 underline-offset-4">kako izgleda saradnja</Link>{" "}
-            ili nam odmah pošaljite upit.
-          </p>
+          <div className="mx-auto mt-12 max-w-2xl text-center">
+            <h3 className="text-3xl">Kako funkcioniše saradnja?</h3>
+            <p className="mt-3 text-sm leading-relaxed text-ink/70">
+              Saradnja sa nama odvija se u potpunosti online. Nakon što nam pošaljete svoj zahtev i potrebna uputstva, dogovaramo sve detalje, rok i cenu. Materijale dostavljamo elektronskim putem, bez obzira na to gde se nalazite.
+            </p>
+            <p className="mt-6 font-display text-xl italic text-rose-800">Sveznalica – jer svaka obrazovna obaveza zaslužuje pažljiv i profesionalan pristup.</p>
+          </div>
         </div>
       </section>
       <div className="py-14 text-center">
