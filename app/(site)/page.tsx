@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { TypeWriter } from "@/components/TypeWriter";
+import { TestimonialCarousel } from "@/components/TestimonialCarousel";
 import { PromoCards } from "@/components/PromoCards";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getCategories, getPromotions, getSiteContent, getTestimonials, getFaqs } from "@/lib/content";
@@ -136,9 +137,9 @@ export default async function HomePage() {
             <h2 className="text-4xl md:text-5xl">Šta kažu naši klijenti</h2>
             <div className="gold-line mx-auto mt-5 w-40" />
           </div>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <TestimonialCarousel>
             {testimonials.map((x) => (
-              <figure key={x.id} className="card flex flex-col p-6">
+              <figure key={x.id} className="card flex w-[var(--w)] shrink-0 snap-center flex-col p-6 md:p-8">
                 <div className="text-gold-500" aria-label={`Ocena ${x.rating} od 5`}>
                   {"★".repeat(x.rating)}<span className="text-blush-300">{"★".repeat(5 - x.rating)}</span>
                 </div>
@@ -149,7 +150,7 @@ export default async function HomePage() {
                 </figcaption>
               </figure>
             ))}
-          </div>
+          </TestimonialCarousel>
         </section>
       )}
 
