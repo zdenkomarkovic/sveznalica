@@ -43,6 +43,10 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: ["/brand-cover.jpg"] },
   alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
+  }),
   icons: { icon: "/brand-cover.jpg" },
 };
 
@@ -63,6 +67,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             email: site.email,
             areaServed: "RS",
             sameAs: [`https://www.instagram.com/${site.instagram}/`, FACEBOOK_URL],
+          }}
+        />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: SITE_NAME,
+            url: SITE_URL,
+            inLanguage: "sr-RS",
           }}
         />
         <PromoBanner />

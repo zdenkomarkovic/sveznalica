@@ -1,8 +1,15 @@
 // Globalne konstante sajta
 // Ove vrednosti se koriste za SEO, metadata, itd.
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+// Kanonski domen sajta: https + www, bez završne kose crte.
+// Vrednost se čita iz NEXT_PUBLIC_SITE_URL (mora biti postavljena i u Cloudflare build varijablama).
+const PRODUCTION_URL = "https://www.sveznalica-tim.rs";
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || PRODUCTION_URL;
+export const SITE_URL = (
+  /localhost|127\.0\.0\.1/.test(rawSiteUrl)
+    ? rawSiteUrl
+    : rawSiteUrl.replace(/^http:\/\//, "https://")
+).replace(/\/+$/, "");
 
 export const SITE_NAME =
   process.env.NEXT_PUBLIC_SITE_NAME ?? "Sveznalica";

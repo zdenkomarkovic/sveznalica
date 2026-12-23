@@ -10,7 +10,16 @@ const nextConfig: NextConfig = {
   },
 
   async redirects() {
-    return [{ source: "/usluge", destination: "/#usluge", permanent: true }];
+    return [
+      { source: "/usluge", destination: "/#usluge", permanent: true },
+      // sveznalica-tim.rs -> www.sveznalica-tim.rs (jedan kanonski domen)
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "sveznalica-tim.rs" }],
+        destination: "https://www.sveznalica-tim.rs/:path*",
+        permanent: true,
+      },
+    ];
   },
 
   // Headers za bolju sigurnost
