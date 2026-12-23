@@ -9,7 +9,7 @@ export const SITE_URL = (
   /localhost|127\.0\.0\.1/.test(rawSiteUrl)
     ? rawSiteUrl
     : rawSiteUrl.replace(/^http:\/\//, "https://")
-).replace(/\/+$/, "");
+).replace(/\/+$/, "").replace("//sveznalica-tim.rs", "//www.sveznalica-tim.rs");
 
 export const SITE_NAME =
   process.env.NEXT_PUBLIC_SITE_NAME ?? "Sveznalica";
